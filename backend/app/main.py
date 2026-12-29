@@ -16,6 +16,12 @@ from backend.app.config import get_settings
 from backend.app.db import session_factory
 from backend.app.errors import AppError
 
+app = FastAPI()
+
+@app.get("/")
+def read_root():
+    return {"status": "ok"}
+    
 log = logging.getLogger("scitrace.api")
 app = FastAPI(title="Scitrace API", version="0.1.0")
 for _router in (auth_router, router, monitoring_router):
